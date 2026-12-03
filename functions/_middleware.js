@@ -1,4 +1,5 @@
-const TRANG_BAO_VE = (p) => p === "/" || p === "/index.html" || p.startsWith("/api/");
+// 03/12/2026: /bu/* = bao cao dot chay bu BLL (da che) tach khoi index.html (Cloudflare Pages <= 25 MiB/file) -> CUNG mat khau
+const TRANG_BAO_VE = (p) => p === "/" || p === "/index.html" || p.startsWith("/api/") || p.startsWith("/bu/");
 
 async function bam(s) {
   const b = new TextEncoder().encode(s);
