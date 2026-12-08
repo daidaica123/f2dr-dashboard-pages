@@ -1930,6 +1930,29 @@ section.in .cov .draw{animation-duration:.25s!important;animation-delay:calc(var
 .n-nx small{color:#B26A00}
 .n-nx span{background:#fff;color:var(--ink)}
 .n-nx span i{color:#B26A00;background:#FFF5E6;box-shadow:inset 0 0 0 1.5px #F3C77E}
+
+/* round12: sua loi bo cuc sau khi doi noi dung (08/12) */
+.n-tl .tt b{white-space:nowrap}
+
+
+/* round13: slide 4 alert thang hang the GD; slide 6 luong 4 buoc */
+.n-tl .n-al{height:146px;box-sizing:border-box;justify-content:flex-start;padding-top:41px}
+.n-tl .n-al .bolt{width:52px;height:52px;font-size:26px;box-shadow:0 0 0 6px var(--red-t),0 8px 18px rgba(238,0,50,.30)}
+.n-tl .n-al b{margin-top:10px;font-size:17px}
+.n-vx.fl{gap:12px}
+.n-vx.fl span{flex:1;min-width:0;padding:8px 14px 8px 8px;box-shadow:none}
+.n-vx.fl b.ar{flex:none;font:700 20px var(--head);color:var(--teal)}
+.n-vx.fl .v{background:var(--red-t)} .n-vx.fl .v i{background:var(--red)}
+.n-vx.fl .m{background:#E3E5FA} .n-vx.fl .m i{background:#141ED2}
+.n-vx.fl .k{background:var(--teal-t)} .n-vx.fl .k i{background:var(--teal)}
+.n-vx.fl .q{background:var(--red-t)} .n-vx.fl .q i{background:var(--red)}
+
+/* round14: alert thanh the giong GD; luong slide 6 dung mui ten nhu slide 4 */
+.n-tk.al{background:#fff;border:2px solid var(--red)} .n-tk.al small{color:var(--red)} .n-tk.al span{color:var(--red-d)}
+.n-tk.al .ic{background:var(--red);font-size:26px;box-shadow:0 0 0 5px var(--red-t)}
+.n-vx.fl{justify-content:space-between;gap:10px}
+.n-vx.fl span{flex:0 1 auto}
+.n-vx.fl .n-arw{flex:none} .n-vx.fl .n-arw svg{width:40px;height:26px}
 </style>
 </head>
 <body>
@@ -1966,7 +1989,7 @@ section.in .cov .draw{animation-duration:.25s!important;animation-delay:calc(var
         <div class="n-arw a"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24"/></svg></div>
         <div class="n-zone rt a"><div class="n-zh">SAU PHÁT SINH · NEAR REALTIME</div>
           <div class="n-two">
-            <div class="n-card r"><small>LỚP 02</small><h4>Transaction Monitor</h4><p>Giao dịch hit rule thì cảnh báo, không chặn giao dịch đã hạch toán</p><div class="chips"><span>Email / SMS</span><span>Chỉ cảnh báo</span></div></div>
+            <div class="n-card r"><small>LỚP 02</small><h4>Transaction Monitor</h4><p>Hit rule thì cảnh báo, không chặn giao dịch đã hạch toán</p><div class="chips"><span>Email / SMS</span><span>Chỉ cảnh báo</span></div></div>
             <div class="n-card am"><small>LỚP 03</small><h4>Account Anomaly</h4><p>Chi tiền đột biến, giao dịch sát ngưỡng, người nhận bất thường</p><div class="chips"><span>MB đang đề xuất</span></div></div>
           </div></div>
       </div>
@@ -1992,7 +2015,7 @@ section.in .cov .draw{animation-duration:.25s!important;animation-delay:calc(var
         <div class="df"><div class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><em>Rất cao</em></div><span>Tích hợp vào luồng thanh toán, ảnh hưởng mọi giao dịch</span></div>
         <span class="n-pill">Giai đoạn sau</span></div>
       <div class="rw hot a" style="--c:var(--red)"><div class="nm"><small>LỚP 02</small><b>Transaction Monitor</b></div>
-        <div class="tx">Giao dịch hit rule thì cảnh báo, không chặn giao dịch đã hạch toán</div><div class="tm">Near realtime,<br>sau phát sinh</div>
+        <div class="tx">Hit rule thì cảnh báo, không chặn giao dịch đã hạch toán</div><div class="tm">Near realtime,<br>sau phát sinh</div>
         <div class="df"><div class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><em>Vừa phải</em></div><span>Cấu hình thêm rule VDF và luồng cảnh báo</span></div>
         <span class="n-pill ok">Ưu tiên làm trước</span></div>
       <div class="rw a" style="--c:var(--amber)"><div class="nm"><small>LỚP 03</small><b>Account Anomaly</b></div>
@@ -2014,11 +2037,11 @@ section.in .cov .draw{animation-duration:.25s!important;animation-delay:calc(var
   <h1 class="a">Lớp 2 của MB chỉ cảnh báo, VDF tự động chặn từ giao dịch thứ hai</h1>
   <div class="body">
     <div class="n-tl a">
-      <div class="tt"><b>Diễn biến khi một tài khoản chi hộ hit rule</b><span>Lớp 2 của MB cảnh báo ngay sau giao dịch đầu; tài khoản thuộc VDF nên VDF thiết lập tự động chặn các giao dịch tiếp theo</span></div>
+      <div class="tt"><b>Diễn biến khi một tài khoản chi hộ hit rule</b><span>MB chỉ cảnh báo; tài khoản thuộc VDF nên VDF tự chặn các giao dịch tiếp theo</span></div>
       <div class="row">
         <div class="n-tk ok"><small>GIAO DỊCH 1</small><div class="ic">✓</div><span>Đã hạch toán</span></div>
         <div class="n-arw"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24"/></svg></div>
-        <div class="n-al"><div class="bolt">!</div><b>Lớp 2 hit rule</b><span>Phát sinh alert near realtime</span></div>
+        <div class="n-tk al"><small>LỚP 2 · MB</small><div class="ic">!</div><span>Hit rule</span></div>
         <div class="n-arw"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24" style="stroke:#EE0032"/></svg></div>
         <div class="n-tk pd"><small>GIAO DỊCH 2</small><div class="ic">❚❚</div><span>Tự động chặn</span></div>
         <div class="n-tk pd"><small>GIAO DỊCH 3</small><div class="ic">❚❚</div><span>Tự động chặn</span></div>
@@ -2061,10 +2084,10 @@ section.in .cov .draw{animation-duration:.25s!important;animation-delay:calc(var
         <path d="M1281 450 V218" stroke="#0E9F8E" stroke-width="3.5" stroke-dasharray="8 7" fill="none" marker-end="url(#mt)"/>
       </svg>
       <div class="tg" style="left:402px;top:288px">ALERT</div>
-      <div class="tg" style="left:695px;top:427px">YÊU CẦU</div>
+      <div class="tg" style="left:695px;top:427px">CHUYỂN</div>
       <div class="tg te" style="left:1281px;top:332px">VÒNG PHẢN HỒI</div>
-      <div class="cd a" style="left:280px;top:64px"><small>HIT RULE</small><b>Phát sinh alert</b><p>Giao dịch chi hộ khớp rule, cảnh báo near realtime về VMS</p></div>
-      <div class="cd pd a" style="left:573px;top:452px"><small>PENDING</small><b>Khóa tạm thời</b><p>Cùng Phòng Tài chính số chặn giao dịch tiếp theo</p></div>
+      <div class="cd a" style="left:280px;top:64px"><small>HIT RULE</small><b>Phát sinh alert</b><p>Giao dịch chi hộ khớp rule, cảnh báo near realtime</p></div>
+      <div class="cd pd a" style="left:573px;top:452px"><small>PENDING</small><b>Khóa tạm thời</b><p>QTRR yêu cầu Tài chính số chặn giao dịch tiếp theo</p></div>
       <div class="cd k a" style="left:573px;top:258px"><small>TIẾP NHẬN</small><b>Alert về VMS</b><p>Phòng KTDV tiếp nhận, chuyển Phòng QTRR</p></div>
       <div class="cd q a" style="left:866px;top:452px"><small>ĐIỀU TRA</small><b>Xác minh</b><p>Giao dịch và tài khoản đang bị khóa tạm thời</p></div>
       <div class="cd rs a" style="left:1159px;top:452px"><small>KẾT LUẬN</small><b>Xử lý tài khoản</b><div class="oc"><span class="g">Cho giao dịch tiếp tục</span><span class="x">Tiếp tục giữ</span></div></div>
@@ -2080,10 +2103,10 @@ section.in .cov .draw{animation-duration:.25s!important;animation-delay:calc(var
   <div class="body">
     <div class="purp a"><span>PHẠM VI</span><b>Lệnh chi hộ từ tài khoản tổ chức của VDF tới người nhận</b><em class="th"><i>i</i>Thu hộ chưa cần rule: VDF là bên nhận tiền</em></div>
     <div class="n-ru">
-      <div class="n-vx a"><small>LỚP 2 · HỆ THỐNG MB</small><span class="v"><i>VDF</i>Ba rule riêng của VDF<em>VDF đề xuất, MB cấu hình thêm</em></span><b class="ar">→</b><span class="o">Sinh alert về VMS</span></div>
+      <div class="n-vx fl a"><small>LUỒNG ÁP DỤNG</small><span class="v"><i>VDF</i>Đề xuất ba rule</span><div class="n-arw"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24"/></svg></div><span class="m"><i>MB</i>Cấu hình thêm trên Lớp 2</span><div class="n-arw"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24"/></svg></div><span class="k"><i>VMS</i>Nhận alert</span><div class="n-arw"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24"/></svg></div><span class="q"><i>QTRR</i>Khóa tạm thời, xác minh</span></div>
       <div class="n-rl a">
         <div class="r"><div class="n">01</div><div><b>Tổ chức chuyển cho cá nhân, mỗi lệnh từ 200 triệu trở lên</b><span>Chi hộ bình thường gần như chỉ tới tổ chức: tới cá nhân chỉ 1,65% số lệnh và 0,06% số tiền</span></div><div class="st"><b>4/92</b><span>ngày có alert trong<br>92 ngày chạy thử</span></div></div>
-        <div class="r"><div class="n">02</div><div><b>Tổ chức chuyển cho cá nhân lệnh trên 50 triệu (12 tháng trước chỉ chuyển cho người này tổng dưới 5 triệu)</b><span>Phát hiện khoản tiền lớn đột ngột tới người nhận lạ, mức 50 đến dưới 200 triệu mà rule 01 chưa bắt</span></div><div class="st"><b>1/92</b><span>ngày có alert trong<br>92 ngày chạy thử</span></div></div>
+        <div class="r"><div class="n">02</div><div><b>Tổ chức chuyển cho cá nhân lệnh trên 50 triệu<br>(12 tháng trước chỉ chuyển cho người này tổng dưới 5 triệu)</b><span>Phát hiện khoản tiền lớn đột ngột tới người nhận lạ, mức 50 đến dưới 200 triệu mà rule 01 chưa bắt</span></div><div class="st"><b>1/92</b><span>ngày có alert trong<br>92 ngày chạy thử</span></div></div>
         <div class="r"><div class="n">03</div><div><b>Trong 1 ngày, chuyển cho từ 5 cá nhân mới trở lên</b><span>Phát hiện kiểu chia nhỏ cho nhiều người mới để né ngưỡng tiền; ngày thường tối đa 2 người mới mỗi tài khoản</span></div><div class="st"><b>1/92</b><span>ngày có alert trong<br>92 ngày chạy thử</span></div></div>
       </div>
       <div class="n-nx a"><div class="ic">→</div><div><small>BƯỚC TIẾP THEO</small><b>Mở rộng phạm vi giám sát</b></div><span><i>01</i>Dịch vụ khác ngoài thu/chi hộ</span><span><i>02</i>Sản phẩm, dịch vụ mới</span><span><i>03</i>Rule mới theo hành vi kẻ gian, hacker</span></div>
