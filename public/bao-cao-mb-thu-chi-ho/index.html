@@ -1884,30 +1884,30 @@ section.in .cov .draw{animation-duration:.25s!important;animation-delay:calc(var
 
 <section>
   <img class="logo" data-l alt=""><div class="steps" data-set="mb" data-s="3"></div>
-  <h1 class="a">Lớp 2: tài khoản bị giữ từ giao dịch thứ hai</h1>
+  <h1 class="a">Lớp 2 của MB tự động chặn từ giao dịch thứ hai</h1>
   <div class="body">
     <div class="n-tl a">
-      <div class="tt"><b>Diễn biến khi một tài khoản chi hộ hit rule</b><span>Lớp 2 cảnh báo ngay sau giao dịch, các giao dịch tiếp theo của tài khoản bị pending</span></div>
+      <div class="tt"><b>Diễn biến khi một tài khoản chi hộ hit rule</b><span>Cơ chế sẵn có của hệ thống MB: cảnh báo ngay sau giao dịch đầu, các giao dịch tiếp theo tự động bị chặn</span></div>
       <div class="row">
         <div class="n-tk ok"><small>GIAO DỊCH 1</small><div class="ic">✓</div><span>Đã hạch toán</span></div>
         <div class="n-arw"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24"/></svg></div>
         <div class="n-al"><div class="bolt">!</div><b>Lớp 2 hit rule</b><span>Phát sinh alert near realtime</span></div>
         <div class="n-arw"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24" style="stroke:#EE0032"/></svg></div>
-        <div class="n-tk pd"><small>GIAO DỊCH 2</small><div class="ic">❚❚</div><span>Pending</span></div>
-        <div class="n-tk pd"><small>GIAO DỊCH 3</small><div class="ic">❚❚</div><span>Pending</span></div>
-        <div class="n-tk pd"><small>GD TIẾP THEO</small><div class="ic">❚❚</div><span>Pending</span></div>
+        <div class="n-tk pd"><small>GIAO DỊCH 2</small><div class="ic">❚❚</div><span>Tự động chặn</span></div>
+        <div class="n-tk pd"><small>GIAO DỊCH 3</small><div class="ic">❚❚</div><span>Tự động chặn</span></div>
+        <div class="n-tk pd"><small>GD TIẾP THEO</small><div class="ic">❚❚</div><span>Tự động chặn</span></div>
         <div class="n-arw"><svg viewBox="0 0 46 30"><path d="M4 15 H40 M30 6 L41 15 L30 24"/></svg></div>
         <div class="n-oc"><small>VDF XỬ LÝ</small><b>Điều tra tài khoản</b><span class="g">Cho giao dịch tiếp tục</span><span class="x">Tiếp tục giữ</span></div>
       </div>
-      <div class="ax"><div class="ln2"></div><div class="am">CHẤP NHẬN BỎ SÓT</div><div></div><div class="rd">CẢNH BÁO</div><div></div><div class="rd">TÀI KHOẢN BỊ GIỮ, CHỜ VDF KIỂM TRA</div></div>
+      <div class="ax"><div class="ln2"></div><div class="am">CHẤP NHẬN BỎ SÓT</div><div></div><div class="rd">CẢNH BÁO</div><div></div><div class="rd">HỆ THỐNG MB TỰ ĐỘNG CHẶN, CHỜ VDF KIỂM TRA</div></div>
     </div>
     <div class="n-rs">
       <div class="x a"><small>LÝ DO 1</small><h4>Dễ làm hơn</h4><p>Không can thiệp luồng ghi nợ, không cần API đồng bộ trước ghi nợ như lớp 1</p></div>
       <div class="x a"><small>LÝ DO 2</small><h4>Near realtime</h4><p>Cảnh báo ngay sau giao dịch, trên dữ liệu core MB ghi nhận realtime</p></div>
-      <div class="x am a"><small>ĐÁNH ĐỔI</small><h4>Bỏ sót giao dịch đầu</h4><p>Đổi lại, từ giao dịch thứ hai tài khoản bị giữ để VDF kiểm tra</p></div>
+      <div class="x am a"><small>ĐÁNH ĐỔI</small><h4>Bỏ sót giao dịch đầu</h4><p>Đổi lại, từ giao dịch thứ hai hệ thống MB tự động chặn để VDF kiểm tra</p></div>
     </div>
   </div>
-  <div class="foot"><span>Nguồn: Tài liệu định hướng MB (03/12/2026); phương án phối hợp do Phòng Quản trị rủi ro đề xuất</span><span class="pg"></span></div>
+  <div class="foot"><span>Nguồn: Cơ chế Lớp 2 của hệ thống MB theo tài liệu định hướng MB (03/12/2026)</span><span class="pg"></span></div>
 </section>
 
 <section>
@@ -1972,13 +1972,13 @@ section.in .cov .draw{animation-duration:.25s!important;animation-delay:calc(var
     <div class="n-ak">
       <div class="cards">
         <div class="c k1 a"><div class="hd"><span class="n">01</span><small>ĐỊNH HƯỚNG</small></div><div class="bd"><b>Ưu tiên triển khai Lớp 2 của MB cho thu/chi hộ</b><span class="d">Độ khó vừa, near realtime, không can thiệp luồng ghi nợ</span><div class="ok ft"><i>GIAI ĐOẠN SAU</i>Lớp 1, 3, 4 xem xét sau</div></div></div>
-        <div class="c k2 a"><div class="hd"><span class="n">02</span><small>PHỐI HỢP VỚI MB</small></div><div class="bd"><b>Đề xuất MB cấu hình thêm ba rule của VDF</b><span class="d">Chạy cùng rule sẵn có của MB; tài khoản bị giữ từ giao dịch thứ hai</span><div class="ok ft"><i>CHẠY THỬ</i>92 ngày trên dữ liệu chi hộ VDF</div></div></div>
+        <div class="c k2 a"><div class="hd"><span class="n">02</span><small>PHỐI HỢP VỚI MB</small></div><div class="bd"><b>Đề xuất MB cấu hình thêm ba rule của VDF</b><span class="d">Chạy cùng rule sẵn có của MB, dùng cơ chế tự động chặn của Lớp 2</span><div class="ok ft"><i>CHẠY THỬ</i>92 ngày trên dữ liệu chi hộ VDF</div></div></div>
         <div class="c k3 a"><div class="hd"><span class="n">03</span><small>LUỒNG XỬ LÝ</small></div><div class="bd"><b>Alert về VMS, Phòng QTRR chủ trì điều tra, xử lý</b><span class="d">Phòng KTDV tiếp nhận trên VMS, chuyển về Phòng QTRR</span><div class="ok ft"><i>LUỒNG</i>MB → VMS → Phòng QTRR</div></div></div>
       </div>
       <div class="rd2 a"><small>SAU KHI CÓ CHỦ TRƯƠNG</small>
         <div class="tr">
           <div class="p p1"><em>BƯỚC 1</em><b>Gửi MB ba rule của VDF</b><span>MB cấu hình thêm vào Lớp 2</span></div>
-          <div class="p p2"><em>BƯỚC 2</em><b>Thống nhất pending, luồng alert</b><span>MB, VMS, Phòng KTDV, Phòng QTRR</span></div>
+          <div class="p p2"><em>BƯỚC 2</em><b>Thống nhất luồng xử lý alert</b><span>MB, VMS, Phòng KTDV, Phòng QTRR</span></div>
           <div class="p p3"><em>BƯỚC 3</em><b>Chạy thử, đánh giá</b><span>Chỉnh rule theo kết quả điều tra</span></div>
           <div class="p p4"><em>BƯỚC 4</em><b>Triển khai chính thức</b><span>Mở rộng dịch vụ, sản phẩm mới</span></div>
         </div>
