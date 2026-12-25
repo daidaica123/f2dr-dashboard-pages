@@ -455,10 +455,14 @@ function veBang(){
     +(c.nguon.score!=null?'<span class="dgb cao" title="Score khách (công thức 2 tầng) — thứ tự ưu tiên của danh sách"><b>'+sc1(c.nguon.score)+'</b> score</span>':'')
     +'<span class="hn" style="gap:5px">'+theC(c).map((t,i)=>'<span class="px bam'+(HL&&HL.ma===t.ma?' on':'')+'" data-i="'+i+'" style="--c:'+t.mau+'" title="Bấm để soi trên đồ thị — '+esc(t.mo_ta)+'">'+esc(t.ten)+'</span>').join('')+'</span>'
     +'<span class="sp"></span><button class="nut" id="moCt">Xem chi tiết ›</button></div>'
-    +'<div class="b2"><span class="fl2">'+[so.nh_vao>0?'NH nạp <b>'+fmtT(so.nh_vao)+'</b>':'',so.vi_vao>0?'ví gửi <b>'+fmtT(so.vi_vao)+'</b>':''].filter(Boolean).join(' · ')
-    +' → <span class="ca2">ca vào <b>'+fmtT(so.vao)+'</b> · ra <b>'+fmtT(so.ra)+'</b>'+(t.ra24!=null?' · '+Math.round(t.ra24*100)+'% ra trong 24h':'')+'</span> → '
-    +[so.ra_vi>0?'ví <b>'+fmtT(so.ra_vi)+'</b>':'',so.ra_tk>0?'TK <b>'+fmtT(so.ra_tk)+'</b>':'',so.ra_khac>0?'rút <b>'+fmtT(so.ra_khac)+'</b>':''].filter(Boolean).join(' · ')
-    +' <span class="mut">· dư cuối '+dmy(DAY().meta.so_du_ngay)+'</span> <b>'+fmtT(x.so_du||0)+'</b>'+(HL?' · <a href="#" id="boSoi" style="color:var(--seed)">bỏ soi</a>':'')+'</span></div>';
+    /* 25/12 (anh Dai): so tren dong tieu de la CUA RIENG khach nay (truoc day lay tong CA CUM), ghi ro khoang ngay */
+    +'<div class="b2"><span class="fl2"><span class="mut">'+esc(DAY().meta.cua_so||'')+' ·</span> '
+    +[((t.vao_loai||{}).nh||[0,0])[1]>0?'NH nạp <b>'+fmtT(t.vao_loai.nh[1])+'</b>':'',((t.vao_loai||{}).vi||[0,0])[1]>0?'ví gửi <b>'+fmtT(t.vao_loai.vi[1])+'</b>':''].filter(Boolean).join(' · ')
+    +' → <span class="ca2">ca vào <b>'+fmtT(t.vao)+'</b> · ra <b>'+fmtT(t.ra)+'</b>'+(t.ra24!=null?' · '+Math.round(t.ra24*100)+'% ra trong 24h':'')+'</span> → '
+    +[((t.ra_loai||{}).vi||[0,0])[1]>0?'ví <b>'+fmtT(t.ra_loai.vi[1])+'</b>':'',((t.ra_loai||{}).tk||[0,0])[1]>0?'TK <b>'+fmtT(t.ra_loai.tk[1])+'</b>':'',((t.ra_loai||{}).rut||(t.ra_loai||{}).khac||[0,0])[1]>0?'rút <b>'+fmtT(((t.ra_loai||{}).rut||t.ra_loai.khac)[1])+'</b>':''].filter(Boolean).join(' · ')
+    +' <span class="mut">· dư cuối '+dmy(DAY().meta.so_du_ngay)+'</span> <b>'+fmtT(x.so_du||0)+'</b>'
+    +(so.vao!=null&&Math.abs((so.vao||0)-(t.vao||0))+Math.abs((so.ra||0)-(t.ra||0))>1000?' <span class="mut">· tổng cả cụm nhiều ca: vào '+fmtT(so.vao)+' · ra '+fmtT(so.ra)+'</span>':'')
+    +(HL?' · <a href="#" id="boSoi" style="color:var(--seed)">bỏ soi</a>':'')+'</span></div>';
   $('moCt').onclick=moChiTiet;
   $('bang').querySelectorAll('.px.bam').forEach(el=>el.onclick=()=>{const t=theC(c)[+el.dataset.i];HL=HL&&HL.ma===t.ma?null:{ma:t.ma,mau:t.mau,set:nutCuaThe(t)};veBang();});
   const bs=$('boSoi');if(bs)bs.onclick=e=>{e.preventDefault();HL=null;veBang();};
